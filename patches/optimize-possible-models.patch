@@ -1,0 +1,53 @@
+--- vendor/coolsam/modules/src/Concerns/GeneratesModularFiles.php.original
++++ vendor/coolsam/modules/src/Concerns/GeneratesModularFiles.php
+@@ -5,7 +5,6 @@
+ use Coolsam\Modules\Facades\FilamentModules;
+ use Illuminate\Support\Str;
+ use Nwidart\Modules\Module;
+-use Symfony\Component\Finder\Finder;
+ use Symfony\Component\Console\Input\InputArgument;
+ 
+ trait GeneratesModularFiles
+@@ -41,19 +40,27 @@ trait GeneratesModularFiles
+     }
+ 
+     protected function possibleModels(): array
+-    {
+-        $models = collect((new Finder)->in($this->getModule()->appPath('Models'))->files()->name('*.php'))
+-            ->map(function ($model) {
+-                $model = $model->getBasename('.php');
+-                return $model;
+-            })
+-            ->values()
+-            ->toArray();
+-
+-        sort($models, SORT_STRING | SORT_FLAG_CASE);
+-
+-        return $models;
+-    }
++{
++    $modelPath = $this->getModule()->appPath('Models');
++
++    if (!is_dir($modelPath)) {
++        return [];
++    }
++
++    $models = [];
++
++    try {
++        foreach (new \FilesystemIterator($modelPath, \FilesystemIterator::SKIP_DOTS) as $file) {
++            if ($file->isFile() && $file->getExtension() === 'php') {
++                $models[] = $file->getBasename('.php');
++            }
++        }
++    } catch (\UnexpectedValueException $e) {
++        // handle error if folder unreadable
++    }
++
++    sort($models, SORT_STRING | SORT_FLAG_CASE);
++
++    return $models;
++}
+ 
+ 
+     protected function viewPath($path = ''): string

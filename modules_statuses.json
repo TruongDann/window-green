@@ -1,0 +1,23 @@
+{
+    "Category": true,
+    "Comment": true,
+    "Component": true,
+    "Dashboard": true,
+    "Form": true,
+    "Menu": true,
+    "Page": true,
+    "Post": true,
+    "Pricing": true,
+    "Process": true,
+    "Product": true,
+    "SettingCompany": true,
+    "Tag": true,
+    "User": true,
+    "ThemeStudio": true,
+    "ThemeSetting": true,
+    "BladeThemeV1": true,
+    "Payment": true,
+    "QA": true,
+    "Tool": true,
+    "TranslationManager": true
+}

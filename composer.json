@@ -98,11 +98,6 @@
         ]
     },
     "extra": {
-        "patches": {
-            "coolsam/modules": {
-                "Tối ưu hiệu năng phương thức possibleModels bằng cách sử dụng FilesystemIterator": "patches/optimize-possible-models.patch"
-            }
-        },
         "enable-patching": true,
         "laravel": {
             "dont-discover": []

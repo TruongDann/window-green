@@ -31,14 +31,13 @@ Base CMS là một hệ thống quản lý nội dung (CMS) mạnh mẽ được
 ### 1. Khởi tạo dự án từ repository
 
 ```bash
-git clone git@github.com:goldenbeeltd-vn/base-cms.git
-cd base-cms
+git clone https://github.com/goldenbeeltd-vn/window-green.git
+cd window-green
 ```
 
 ### 2. Cấu hình môi trường
 ```bash
 cp .env.example .env
-php artisan key:generate
 ```
 
 ### 3. Cài đặt dependencies
@@ -48,9 +47,7 @@ composer install
 
 ### Bước 4: Vào model User comment lại các use của Role:
 ```bash
-// use HasRoles;
-// use TwoFactorAuthenticatable;
-// use HasPanelShield;
+// use HasRoles, HasPanelShield;
 ```
 
 ### Bước 5: chạy lệnh để tạo bảng trong database:
@@ -60,12 +57,39 @@ php artisan migrate
 
 ### Bước 6: mở các use trong model User:
 ```bash
-use HasRoles;
-use TwoFactorAuthenticatable;
-use HasPanelShield;
+use HasRoles, HasPanelShield;
 ```
 
 ### Bước 7: chạy lệnh seeder để tạo dữ liệu mẫu:
 ```bash
 php artisan db:seed
 ```
+
+### Bước 8: chạy lệnh generate key và storage:
+
+```bash
+php artisan key:generate
+php artisan storage:link
+
+```
+
+### Bước 9: chạy lệnh npm:
+
+```bash
+npm install
+npm run dev
+```
+
+### Bước 10: chạy project:
+
+```bash
+php artisan serve
+```
+
+### Bước 11: Truy cập vào /admin và login tài khoản mặc định:
+
+Email: support@goldenbeeltd.vn
+
+Mật khẩu: supportgoldenbeeltd
+
+

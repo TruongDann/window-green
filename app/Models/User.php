@@ -21,7 +21,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Permission\Traits\HasRoles;
 use Jeffgreco13\FilamentBreezy\Traits\TwoFactorAuthenticatable;
 
-// ** khi nào chạy migrate xong thì mở ra
+
 class User extends Authenticatable implements FilamentUser, MustVerifyEmail, HasAvatar, HasName, HasMedia
 {
     use HasApiTokens,
@@ -31,6 +31,8 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
         InteractsWithMedia;
 
     use HasRoles, HasPanelShield;
+
+    // ** khi nào chạy migrate xong thì mở ra
 
     protected static function boot()
     {

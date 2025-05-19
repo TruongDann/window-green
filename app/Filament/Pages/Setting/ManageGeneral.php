@@ -63,7 +63,7 @@ class ManageGeneral extends SettingsPage
             ->schema([
                 Forms\Components\Section::make('Cài đặt trang web')
                     ->description(fn() => __('page.general_settings.sections.site.description'))
-                    ->icon('fluentui-web-asset-24-o')
+                    ->icon('heroicon-o-globe-alt')
                     ->schema([
                         Forms\Components\Card::make()
                             ->schema([
@@ -139,7 +139,8 @@ class ManageGeneral extends SettingsPage
                                                     ->visibility('public')
                                                     ->imagePreviewHeight('100')
                                                     ->moveFiles()
-                                                    ->acceptedFileTypes(['image/x-icon', 'image/vnd.microsoft.icon', 'image/png', 'image/webp'])
+                                                    ->acceptedFileTypes(['image/x-icon', 'image/vnd.microsoft.icon', 'image/png'])
+                                                    ->helperText('Chấp nhận các file .ico hoặc .png')
                                                     ->required()
                                                     ->columnSpan('full'),
                                             ])

@@ -61,8 +61,8 @@ class MyProfileExtended extends MyProfileComponent
                         ->label(__('user.label.email'))
                         ->disabled()
                         ->required(),
-                    TextInput::make('fullname')
-                        ->label(__('user.label.fullname'))
+                    TextInput::make('full_name')
+                        ->label(__('user.label.full_name'))
                         ->columnSpanFull(),
             ])
             ->operation('edit')

@@ -9,5 +9,5 @@ return [
     'label.avatars' => 'Ảnh đại diện',
     'label.username' => 'Tài khoản',
     'label.email' => 'Email',
-    'label.fullname' => 'Họ và tên',
+    'label.full_name' => 'Họ và tên',
 ];

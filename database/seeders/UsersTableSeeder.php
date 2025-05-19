@@ -20,7 +20,7 @@ class UsersTableSeeder extends Seeder
         $sid = Str::uuid();
         DB::table('users')->insert([
             'id' => $sid,
-            'fullname' => 'Admin',
+            'full_name' => 'Admin',
             'email' => 'support@goldenbeeltd.vn',
             'email_verified_at' => now(),
             'password' => Hash::make('supportgoldenbeeltd'),
@@ -38,7 +38,7 @@ class UsersTableSeeder extends Seeder
                     $userId = Str::uuid();
                     DB::table('users')->insert([
                         'id' => $userId,
-                        'fullname' => $faker->firstName,
+                        'full_name' => $faker->firstName,
                         'email' => $faker->unique()->safeEmail,
                         'email_verified_at' => now(),
                         'password' => Hash::make('password'),

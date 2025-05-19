@@ -21,6 +21,9 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use JulioMotol\FilamentPasswordConfirmation\FilamentPasswordConfirmationPlugin;
+use Modules\Unit\App\Filament\UnitPlugin;
+use Modules\WindowCustomer\App\Filament\WindowCustomerPlugin;
+use Modules\WindowDepartment\App\Filament\WindowDepartmentPlugin;
 use TomatoPHP\FilamentMediaManager\FilamentMediaManagerPlugin;
 use Filament\Support\Enums\Platform;
 use Jeffgreco13\FilamentBreezy\BreezyCore;
@@ -122,13 +125,18 @@ class AdminPanelProvider extends PanelProvider
                 FilamentPasswordConfirmationPlugin::make(),
                 CategoryPlugin::make(),
                 UserPlugin::make(),
+            //    Module of Green Window project
+                WindowCustomerPlugin::make(),
+                WindowDepartmentPlugin::make(),
+                UnitPlugin::make(),
             ])
-            ->spa()
+            // ->spa()
             ->maxContentWidth('full')
             ->globalSearchFieldSuffix(fn(): ?string => match (Platform::detect()) {
                 Platform::Windows, Platform::Linux => 'CTRL+K',
                 Platform::Mac => '⌘K',
                 default => null,
-            });
+            })
+            ;
     }
 }

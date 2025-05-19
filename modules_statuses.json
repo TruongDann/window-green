@@ -19,5 +19,8 @@
     "Payment": true,
     "QA": true,
     "Tool": true,
-    "TranslationManager": true
+    "TranslationManager": true,
+    "WindowCustomer": true,
+    "WindowDepartment": true,
+    "Unit": true
 }

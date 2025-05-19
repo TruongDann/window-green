@@ -10,10 +10,13 @@ use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Sanctum\HasApiTokens;
+use Modules\WindowDepartment\App\Models\Department;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -30,9 +33,11 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
         HasUuids,
         InteractsWithMedia;
 
+    // ** Bắt đầu: khi nào chạy migrate xong thì mở ra
     use HasRoles, HasPanelShield;
+    // ** Kết thúc: khi nào chạy migrate xong thì mở ra
 
-    // ** khi nào chạy migrate xong thì mở ra
+    use softDeletes;
 
     protected static function boot()
     {
@@ -51,7 +56,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
      */
     protected $fillable = [
         'email',
-        'fullname',
+        'full_name',
         'password',
     ];
 
@@ -77,7 +82,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
 
     public function getFilamentName(): string
     {
-        return $this->fullname ?? $this->email;
+        return $this->full_name ?? $this->email;
     }
 
     public function canAccessPanel(Panel $panel): bool
@@ -92,7 +97,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
 
     public function getNameAttribute()
     {
-        return "{$this->fullname}";
+        return "{$this->full_name}";
     }
 
     public function isSuperAdmin(): bool
@@ -105,5 +110,21 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
         $this->addMediaConversion('thumb')
             ->fit(Fit::Contain, 300, 300)
             ->nonQueued();
+    }
+
+    /**
+     * WindowDepartment module - Lấy chi tiết phòng ban
+     *
+     *
+     */
+    public function department():BelongsTo
+    {
+        return $this->belongsTo(Department::class);
+
+    }
+
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->withTrashed()->where($field ?? $this->getRouteKeyName(), $value)->first();
     }
 }

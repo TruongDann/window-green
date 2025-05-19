@@ -21,6 +21,6 @@ return [
     ],
 
     "user" => [
-      'column_name' => 'fullname',
+      'column_name' => 'full_name',
     ],
 ];

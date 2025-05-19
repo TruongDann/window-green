@@ -14,7 +14,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         Permission::create(['name' => 'access_log_viewer']);
 
-        $roles = ["super_admin", "admin", "content_manager", "editor", "seo_manager"];
+        $roles = ["super_admin", "admin", "staff"];
 
         foreach ($roles as $role) {
             $roleCreated = (new (RoleResource::getModel()))->create([

@@ -131,7 +131,4 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
 
     }
 
-    public function resolveRouteBinding($value, $field = NULL){
-        return $this->withTrashed()->where($field ?? $this->getRouteKeyName(), $value)->first();
-    }
 }

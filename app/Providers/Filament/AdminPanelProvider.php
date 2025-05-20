@@ -21,9 +21,11 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use JulioMotol\FilamentPasswordConfirmation\FilamentPasswordConfirmationPlugin;
+use Modules\ProductBrand\App\Filament\ProductBrandPlugin;
 use Modules\Unit\App\Filament\UnitPlugin;
 use Modules\WindowCustomer\App\Filament\WindowCustomerPlugin;
 use Modules\WindowDepartment\App\Filament\WindowDepartmentPlugin;
+use Modules\WindowProduct\App\Filament\WindowProductPlugin;
 use TomatoPHP\FilamentMediaManager\FilamentMediaManagerPlugin;
 use Filament\Support\Enums\Platform;
 use Jeffgreco13\FilamentBreezy\BreezyCore;
@@ -129,6 +131,8 @@ class AdminPanelProvider extends PanelProvider
                 WindowCustomerPlugin::make(),
                 WindowDepartmentPlugin::make(),
                 UnitPlugin::make(),
+                ProductBrandPlugin::make(),
+                WindowProductPlugin::make(),
             ])
             // ->spa()
             ->maxContentWidth('full')

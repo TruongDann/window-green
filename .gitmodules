@@ -1,0 +1,3 @@
+[submodule "Modules/User"]
+	path = Modules/User
+	url = https://github.com/goldenbeeltd-vn/user-module.git

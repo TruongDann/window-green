@@ -30,7 +30,6 @@
     "filament/spatie-laravel-settings-plugin": "^3.2",
     "goldenbeeltd-vn/category-module": "1.0.1",
     "goldenbeeltd-vn/unit-module": "*",
-    "goldenbeeltd-vn/user-module": "*",
     "goldenbeeltd-vn/window-customer-module": "*",
     "goldenbeeltd-vn/window-department-module": "*",
     "guzzlehttp/guzzle": "^7.2",
@@ -130,10 +129,6 @@
     {
       "type": "vcs",
       "url": "git@github.com:goldenbeeltd-vn/category-module.git"
-    },
-    {
-      "type": "vcs",
-      "url": "git@github.com:goldenbeeltd-vn/user-module.git"
     },
     {
       "type": "vcs",

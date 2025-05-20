@@ -37,3 +37,4 @@ phpunit.xml
 /Modules/**/dist
 /Modules/**/public/storage
 /Modules/**/public/hot
+!/Modules/User

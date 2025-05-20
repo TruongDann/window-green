@@ -25,8 +25,8 @@ use Spatie\Permission\Traits\HasRoles;
 use Jeffgreco13\FilamentBreezy\Traits\TwoFactorAuthenticatable;
 
 
-class User extends Authenticatable implements FilamentUser, MustVerifyEmail, HasAvatar, HasName, HasMedia
-{
+class User extends Authenticatable implements FilamentUser, MustVerifyEmail, HasAvatar, HasName, HasMedia{
+
     use HasApiTokens,
         HasFactory,
         Notifiable,
@@ -35,15 +35,15 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
 
     // ** Bắt đầu: khi nào chạy migrate xong thì mở ra
     use HasRoles, HasPanelShield;
+
     // ** Kết thúc: khi nào chạy migrate xong thì mở ra
 
     use softDeletes;
 
-    protected static function boot()
-    {
+    protected static function boot(){
         parent::boot();
-        static::created(function ($user) {
-            if (Schema::hasTable('roles')) {
+        static::created(function ($user){
+            if (Schema::hasTable('roles')){
                 $user->assignRole('panel_user');
             }
         });
@@ -54,59 +54,67 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
      *
      * @var array<int, string>
      */
-    protected $fillable = [
-        'email',
-        'full_name',
-        'password',
-    ];
+    protected $fillable
+        = [
+            'email',
+            'full_name',
+            'password',
+            'phone',
+            'department_id',
+            'is_active',
+        ];
 
     /**
      * The attributes that should be hidden for serialization.
      *
      * @var array<int, string>
      */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    protected $hidden
+        = [
+            'password',
+            'remember_token',
+        ];
 
     /**
      * The attributes that should be cast.
      *
      * @var array<string, string>
      */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
-    ];
+    protected $casts
+        = [
+            'email_verified_at' => 'datetime',
+            'password'          => 'hashed',
+            'is_active'         => 'boolean',
+        ];
 
-    public function getFilamentName(): string
-    {
+    public function getFilamentName()
+    : string{
         return $this->full_name ?? $this->email;
     }
 
-    public function canAccessPanel(Panel $panel): bool
-    {
-        return true;
+    public function canAccessPanel(Panel $panel)
+    : bool{
+        return TRUE;
     }
 
-    public function getFilamentAvatarUrl(): ?string
-    {
-        return $this->getMedia('avatars')?->first()?->getUrl() ?? $this->getMedia('avatars')?->first()?->getUrl('thumb') ?? null;
+    public function getFilamentAvatarUrl()
+    : ?string{
+        return $this->getMedia('avatars')?->first()?->getUrl() ?? $this->getMedia('avatars')
+                                                                       ?->first()
+                                                                       ?->getUrl('thumb') ?? NULL;
     }
 
-    public function getNameAttribute()
-    {
+    public function getNameAttribute(){
         return "{$this->full_name}";
     }
 
-    public function isSuperAdmin(): bool
-    {
+    public function isSuperAdmin()
+    : bool{
         return $this->hasRole(config('filament-shield.super_admin.name'));
     }
 
-    public function registerMediaConversions(Media|null $media = null): void
-    {
+    public function registerMediaConversions(Media|null $media = NULL)
+    : void{
         $this->addMediaConversion('thumb')
             ->fit(Fit::Contain, 300, 300)
             ->nonQueued();
@@ -117,14 +125,13 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
      *
      *
      */
-    public function department():BelongsTo
-    {
+    public function department()
+    : BelongsTo{
         return $this->belongsTo(Department::class);
 
     }
 
-    public function resolveRouteBinding($value, $field = null)
-    {
+    public function resolveRouteBinding($value, $field = NULL){
         return $this->withTrashed()->where($field ?? $this->getRouteKeyName(), $value)->first();
     }
 }

@@ -19,7 +19,7 @@ yarn-error.log
 phpunit.xml
 
 # Laravel Modules specific
-/Modules/*
+/Modules/WindowProduct
 !/Modules/.gitkeep
 /Modules/**/node_modules
 /Modules/**/vendor
@@ -37,4 +37,3 @@ phpunit.xml
 /Modules/**/dist
 /Modules/**/public/storage
 /Modules/**/public/hot
-!/Modules/User

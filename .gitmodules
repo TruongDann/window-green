@@ -1,3 +1,19 @@
 [submodule "Modules/User"]
 	path = Modules/User
 	url = https://github.com/goldenbeeltd-vn/user-module.git
+	branch = chithl
+[submodule "Modules/WindowCustomer"]
+	path = Modules/WindowCustomer
+	url = https://github.com/goldenbeeltd-vn/window-customer-module.git
+[submodule "Modules/Category"]
+	path = Modules/Category
+	url = https://github.com/goldenbeeltd-vn/category-module.git
+[submodule "Modules/WindowDepartment"]
+	path = Modules/WindowDepartment
+	url = https://github.com/goldenbeeltd-vn/window-department-module.git
+[submodule "Modules/Unit"]
+	path = Modules/Unit
+	url = https://github.com/goldenbeeltd-vn/unit-module.git
+[submodule "Modules/ProductBrand"]
+	path = Modules/ProductBrand
+	url = https://github.com/goldenbeeltd-vn/product-brand-module.git

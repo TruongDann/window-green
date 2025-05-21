@@ -10,7 +10,8 @@
 
 ## Giới thiệu
 
-Base CMS là một hệ thống quản lý nội dung (CMS) mạnh mẽ được xây dựng trên Laravel Framework và FilamentPHP. Hệ thống được phát triển bởi Golden Bee IT Solutions Co., Ltd với đầy đủ các module cần thiết cho việc quản lý nội dung website.
+Base CMS là một hệ thống quản lý nội dung (CMS) mạnh mẽ được xây dựng trên Laravel Framework và FilamentPHP. Hệ thống
+được phát triển bởi Golden Bee IT Solutions Co., Ltd với đầy đủ các module cần thiết cho việc quản lý nội dung website.
 
 ## Yêu cầu hệ thống
 
@@ -28,44 +29,61 @@ Base CMS là một hệ thống quản lý nội dung (CMS) mạnh mẽ được
 
 ## Cài đặt
 
-### 1. Khởi tạo dự án từ repository
+### 1. Khởi tạo dự án từ repository, kèm theo submodule (để lấy các module đã được phát triển sẵn): nếu chạy lệnh này thì bỏ qua bước 3
 
 ```bash
-git clone https://github.com/goldenbeeltd-vn/window-green.git
+git clone --recurse-submodules https://github.com/goldenbeeltd-vn/window-green.git
 cd window-green
 ```
 
-### 2. Cấu hình môi trường
-```bash
-cp .env.example .env
-```
+### 2. Cài đặt dependencies
 
-### 3. Cài đặt dependencies
 ```bash
 composer install
 ```
 
-### Bước 4: Vào model User comment lại các use của Role:
+### 3. Cài đặt module bằng git submodule (Nếu muốn sửa lại module và push thì xem "Lưu ý dùng submodule")
+
+```bash
+git submodule init
+git submodule update
+```
+
+### 4. Cấu hình môi trường
+
+```bash
+cp .env.example .env
+```
+
+### 5. Cấu hình database
+
+Mở file `.env` và cấu hình các thông tin kết nối database
+
+### 4. Vào model User comment lại các use của Role:
+
 ```bash
 // use HasRoles, HasPanelShield;
 ```
 
-### Bước 5: chạy lệnh để tạo bảng trong database:
+### 5. Chạy lệnh để tạo bảng trong database:
+
 ```bash
 php artisan migrate
 ```
 
-### Bước 6: mở các use trong model User:
+### 6. Mở các use trong model User:
+
 ```bash
 use HasRoles, HasPanelShield;
 ```
 
-### Bước 7: chạy lệnh seeder để tạo dữ liệu mẫu:
+### 7. Chạy lệnh seeder để tạo dữ liệu mẫu:
+
 ```bash
 php artisan db:seed
 ```
 
-### Bước 8: chạy lệnh generate key và storage:
+### 8. Chạy lệnh generate key và storage:
 
 ```bash
 php artisan key:generate
@@ -73,23 +91,45 @@ php artisan storage:link
 
 ```
 
-### Bước 9: chạy lệnh npm:
+### 9. Chạy lệnh npm:
 
 ```bash
 npm install
 npm run dev
 ```
 
-### Bước 10: chạy project:
+### 10. Chạy project:
 
 ```bash
 php artisan serve
 ```
 
-### Bước 11: Truy cập vào /admin và login tài khoản mặc định:
+### 11. Truy cập vào /admin và login tài khoản mặc định:
 
 Email: support@goldenbeeltd.vn
 
 Mật khẩu: supportgoldenbeeltd
 
+## Lưu ý dùng submodule
 
+- Khi clone về, nếu không có submodule thì chạy lệnh để tải các module đã được phát triển sẵn.
+
+```bash
+git submodule init
+git submodule update
+```
+
+- Mặc định, khi clone về thì submodule sẽ được clone về nhánh chính. Nếu muốn lấy code không phải từ nhánh chính thì cập
+  nhật `branch = <branch-name>` trong file .gitmodules. Ví dụ:
+
+```
+[submodule "Modules/User"]
+    path = Modules/User
+	url = https://github.com/goldenbeeltd-vn/user-module.git
+	branch = chithl
+```
+
+- Cần phải chạy lệnh `git submodule update --remote` để cập nhật lại submodule trong dự án.
+- Nếu muốn thêm module mới vào submodule thì cần phải chạy lệnh `git submodule add <repository-url> <submodule-name>` để
+  thêm module mới vào submodule. Sau đó, chạy lệnh `git submodule update --remote` để cập nhật lại submodule trong dự
+  án.

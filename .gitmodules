@@ -1,7 +1,7 @@
 [submodule "Modules/User"]
 	path = Modules/User
 	url = https://github.com/goldenbeeltd-vn/user-module.git
-	branch = chithl
+	branch = window-green
 [submodule "Modules/WindowCustomer"]
 	path = Modules/WindowCustomer
 	url = https://github.com/goldenbeeltd-vn/window-customer-module.git

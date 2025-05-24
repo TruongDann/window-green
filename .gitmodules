@@ -20,3 +20,6 @@
 [submodule "Modules/Quotation"]
 	path = Modules/Quotation
 	url = git@github.com:goldenbeeltd-vn/quotation-module.git
+[submodule "Modules/WindowProduct"]
+	path = Modules/WindowProduct
+	url = https://github.com/goldenbeeltd-vn/window-product-module

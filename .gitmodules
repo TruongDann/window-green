@@ -17,3 +17,6 @@
 [submodule "Modules/ProductBrand"]
 	path = Modules/ProductBrand
 	url = https://github.com/goldenbeeltd-vn/product-brand-module.git
+[submodule "Modules/Quotation"]
+	path = Modules/Quotation
+	url = git@github.com:goldenbeeltd-vn/quotation-module.git

@@ -16,6 +16,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Sanctum\HasApiTokens;
+use App\Enums\UserActiveStatusEnum;
 use Modules\WindowDepartment\App\Models\Department;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
@@ -84,7 +85,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
         = [
             'email_verified_at' => 'datetime',
             'password'          => 'hashed',
-            'is_active'         => 'boolean',
+            'is_active' => UserActiveStatusEnum::class,
         ];
 
     public function getFilamentName()

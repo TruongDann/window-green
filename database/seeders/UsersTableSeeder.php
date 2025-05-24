@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRoleEnum;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -31,7 +32,7 @@ class UsersTableSeeder extends Seeder
         Artisan::call('shield:super-admin', ['--user' => $sid]);
 
         if (Schema::hasTable('roles')) {
-            $roles = Role::whereNot('name', 'super_admin')->get();
+            $roles = Role::whereNot('name', UserRoleEnum::SUPER_ADMIN->value)->get();
 
             foreach ($roles as $role) {
                 for ($i = 0; $i < 10; $i++) {
@@ -42,6 +43,7 @@ class UsersTableSeeder extends Seeder
                         'email' => $faker->unique()->safeEmail,
                         'email_verified_at' => now(),
                         'password' => Hash::make('password'),
+                        'phone' => $faker->numerify('0#########'),
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]);

@@ -9,6 +9,7 @@ return [
     'general.created_at' => 'Tạo lúc',
     'general.updated_at' => 'Chỉnh sửa lần cuối lúc',
     'general.email_verified_at' => 'Email xác thực lúc',
+    'general.deleted_at' => 'Xóa lúc',
 
     /*
     |--------------------------------------------------------------------------

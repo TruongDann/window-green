@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Livewire\MyProfileExtended;
+use App\Modules\Quotation\Models\Quotation;
 use App\Settings\GeneralSettings;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Facades\Filament;
@@ -30,6 +31,7 @@ use TomatoPHP\FilamentMediaManager\FilamentMediaManagerPlugin;
 use Filament\Support\Enums\Platform;
 use Jeffgreco13\FilamentBreezy\BreezyCore;
 use Modules\Category\App\Filament\CategoryPlugin;
+use Modules\Quotation\App\Filament\QuotationPlugin;
 use Modules\User\App\Filament\UserPlugin;
 
 
@@ -132,7 +134,8 @@ class AdminPanelProvider extends PanelProvider
                 WindowDepartmentPlugin::make(),
                 UnitPlugin::make(),
                 ProductBrandPlugin::make(),
-                WindowProductPlugin::make(),
+                QuotationPlugin::make(),
+                // WindowProductPlugin::make(),
             ])
             // ->spa()
             ->maxContentWidth('full')

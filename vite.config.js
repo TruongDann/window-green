@@ -8,7 +8,6 @@ export default defineConfig({
                 'resources/css/app.css', 
                 'resources/js/app.js', 
                 'resources/css/filament/admin/theme.css',
-                'Modules/TranslationManager/resources/assets/js/translation-manager.js',
             ],
             refresh: [
                 ...refreshPaths,

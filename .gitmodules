@@ -1,7 +1,7 @@
 [submodule "Modules/User"]
 	path = Modules/User
 	url = https://github.com/goldenbeeltd-vn/user-module.git
-	branch = chithl
+	branch = window-green
 [submodule "Modules/WindowCustomer"]
 	path = Modules/WindowCustomer
 	url = https://github.com/goldenbeeltd-vn/window-customer-module.git
@@ -19,4 +19,7 @@
 	url = https://github.com/goldenbeeltd-vn/product-brand-module.git
 [submodule "Modules/Quotation"]
 	path = Modules/Quotation
-	url = git@github.com:goldenbeeltd-vn/quotation-module.git
+	url = https://github.com/goldenbeeltd-vn/quotation-module.git
+[submodule "Modules/WindowProduct"]
+	path = Modules/WindowProduct
+	url = https://github.com/goldenbeeltd-vn/window-product-module.git

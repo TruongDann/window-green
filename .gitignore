@@ -19,7 +19,6 @@ yarn-error.log
 phpunit.xml
 
 # Laravel Modules specific
-/Modules/WindowProduct
 !/Modules/.gitkeep
 /Modules/**/node_modules
 /Modules/**/vendor

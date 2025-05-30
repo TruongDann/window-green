@@ -18,9 +18,10 @@ class UsersTableSeeder extends Seeder
     {
         $faker = Faker::create();
 
-        $sid = Str::uuid();
-        DB::table('users')->insert([
-            'id' => $sid,
+        // $sid = Str::uuid();
+
+        $id = DB::table('users')->insertGetId([
+                                                  // 'id' => $sid,
             'full_name' => 'Admin',
             'email' => 'support@goldenbeeltd.vn',
             'email_verified_at' => now(),
@@ -29,16 +30,16 @@ class UsersTableSeeder extends Seeder
             'updated_at' => now(),
         ]);
 
-        Artisan::call('shield:super-admin', ['--user' => $sid]);
+        Artisan::call('shield:super-admin', ['--user' => $id]);
 
         if (Schema::hasTable('roles')) {
             $roles = Role::whereNot('name', UserRoleEnum::SUPER_ADMIN->value)->get();
 
             foreach ($roles as $role) {
                 for ($i = 0; $i < 10; $i++) {
-                    $userId = Str::uuid();
-                    DB::table('users')->insert([
-                        'id' => $userId,
+                    // $userId = Str::uuid();
+                    $userId = DB::table('users')->insertGetId([
+                                                                  // 'id' => $userId,
                         'full_name' => $faker->firstName,
                         'email' => $faker->unique()->safeEmail,
                         'email_verified_at' => now(),

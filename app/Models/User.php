@@ -31,7 +31,8 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
     use HasApiTokens,
         HasFactory,
         Notifiable,
-        HasUuids,
+        // Bỏ HasUuids nếu không muốn sử dụng UUID
+        // HasUuids,
         InteractsWithMedia;
 
     // ** Bắt đầu: khi nào chạy migrate xong thì mở ra

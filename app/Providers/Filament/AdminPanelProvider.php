@@ -27,6 +27,7 @@ use Modules\Unit\App\Filament\UnitPlugin;
 use Modules\WindowCustomer\App\Filament\WindowCustomerPlugin;
 use Modules\WindowDepartment\App\Filament\WindowDepartmentPlugin;
 use Modules\WindowProduct\App\Filament\WindowProductPlugin;
+use Modules\WindowProject\App\Filament\WindowProjectPlugin;
 use TomatoPHP\FilamentMediaManager\FilamentMediaManagerPlugin;
 use Filament\Support\Enums\Platform;
 use Jeffgreco13\FilamentBreezy\BreezyCore;
@@ -135,7 +136,8 @@ class AdminPanelProvider extends PanelProvider
                 UnitPlugin::make(),
                 ProductBrandPlugin::make(),
                 QuotationPlugin::make(),
-                // WindowProductPlugin::make(),
+                WindowProductPlugin::make(),
+                WindowProjectPlugin::make(),
             ])
             // ->spa()
             ->maxContentWidth('full')

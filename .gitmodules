@@ -23,3 +23,6 @@
 [submodule "Modules/WindowProduct"]
 	path = Modules/WindowProduct
 	url = https://github.com/goldenbeeltd-vn/window-product-module.git
+[submodule "Modules/WindowProject"]
+	path = Modules/WindowProject
+	url = https://github.com/goldenbeeltd-vn/window-project-module.git

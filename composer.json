@@ -40,6 +40,7 @@
     "livewire/livewire": "^3.5",
     "maatwebsite/excel": "*",
     "mhmiton/laravel-modules-livewire": "^2.3",
+    "mpdf/mpdf": "^8.2",
     "n0sz/commonmark-marker-extension": "^1.0",
     "nwidart/laravel-modules": "^10.0",
     "opcodesio/log-viewer": "^3.11",

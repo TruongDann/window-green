@@ -26,3 +26,6 @@
 [submodule "Modules/WindowProject"]
 	path = Modules/WindowProject
 	url = https://github.com/goldenbeeltd-vn/window-project-module.git
+[submodule "Modules/ExcelNote"]
+	path = Modules/ExcelNote
+	url = git@github.com:goldenbeeltd-vn/excel-note-module.git

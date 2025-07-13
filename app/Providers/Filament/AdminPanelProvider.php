@@ -31,7 +31,9 @@ use Modules\WindowProject\App\Filament\WindowProjectPlugin;
 use TomatoPHP\FilamentMediaManager\FilamentMediaManagerPlugin;
 use Filament\Support\Enums\Platform;
 use Jeffgreco13\FilamentBreezy\BreezyCore;
+use Leandrocfe\FilamentApexCharts\FilamentApexChartsPlugin;
 use Modules\Category\App\Filament\CategoryPlugin;
+use Modules\ExcelNote\App\Filament\ExcelNotePlugin;
 use Modules\Quotation\App\Filament\QuotationPlugin;
 use Modules\User\App\Filament\UserPlugin;
 
@@ -67,7 +69,7 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
-                        // Pages\Dashboard::class,
+                // Pages\Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->middleware([
@@ -93,6 +95,7 @@ class AdminPanelProvider extends PanelProvider
                 'Quản lý đa ngôn ngữ',
                 'Phân quyền',
                 'Cấu hình thông tin',
+                'Cấu hình hệ thống',
                 'Biểu mẫu'
             ])
             ->plugins([
@@ -130,7 +133,7 @@ class AdminPanelProvider extends PanelProvider
                 FilamentPasswordConfirmationPlugin::make(),
                 CategoryPlugin::make(),
                 UserPlugin::make(),
-            //    Module of Green Window project
+                //    Module of Green Window project
                 WindowCustomerPlugin::make(),
                 WindowDepartmentPlugin::make(),
                 UnitPlugin::make(),
@@ -138,6 +141,8 @@ class AdminPanelProvider extends PanelProvider
                 QuotationPlugin::make(),
                 WindowProductPlugin::make(),
                 WindowProjectPlugin::make(),
+                FilamentApexChartsPlugin::make(),
+                ExcelNotePlugin::make()
             ])
             // ->spa()
             ->maxContentWidth('full')
@@ -146,6 +151,6 @@ class AdminPanelProvider extends PanelProvider
                 Platform::Mac => '⌘K',
                 default => null,
             })
-            ;
+        ;
     }
 }

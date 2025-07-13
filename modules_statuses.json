@@ -27,5 +27,6 @@
   "WindowProduct": true,
   "Quotations": true,
   "Quotation": true,
-  "WindowProject": true
+  "WindowProject": true,
+  "ExcelNote": true
 }

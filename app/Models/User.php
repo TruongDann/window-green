@@ -11,6 +11,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -151,9 +152,14 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
      *
      *
      */
+    // public function projects()
+    // : HasMany{
+    //     return $this->hasMany(Project::class);
+    // }
+
     public function projects()
-    : HasMany{
-        return $this->hasMany(Project::class);
+    : BelongsToMany{
+        return $this->belongsToMany(Project::class, 'project_users');
     }
 
 }

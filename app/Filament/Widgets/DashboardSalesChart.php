@@ -5,22 +5,22 @@ namespace App\Filament\Widgets;
 use Filament\Widgets\ChartWidget;
 
 /**
- * Widget hiển thị biểu đồ thống kê doanh thu từng tháng.
+ * Widget hiển thị biểu đồ thống kê doanh số từng tháng.
  *
  * - Hiển thị tối đa 12 tháng gần nhất.
  * - Dữ liệu lấy từ bảng `projects` và `quotations`.
- * - Chỉ tính doanh thu của các dự án đã hoàn thành (status = 'completed').
+ * - Chỉ tính doanh số của các dự án đã hoàn thành (status = 'completed').
  * - Biểu đồ dạng đường (line chart).
  * - Trục Y chỉ hiển thị số nguyên (không có số thập phân).
  */
-class DashboardRevenueChart extends ChartWidget{
+class DashboardSalesChart extends ChartWidget{
 
     /**
      * Tiêu đề của widget.
      *
      * @var string|null
      */
-    protected static ?string $heading = 'Biểu đồ thống kê doanh thu từng tháng';
+    protected static ?string $heading = 'Biểu đồ thống kê doanh số từng tháng';
 
     /**
      * Độ rộng của widget trên dashboard.
@@ -45,15 +45,15 @@ class DashboardRevenueChart extends ChartWidget{
 
     /**
      * Lấy dữ liệu cho biểu đồ.
-     * - Lấy doanh thu theo từng tháng cho 12 tháng gần nhất.
+     * - Lấy doanh số theo từng tháng cho 12 tháng gần nhất.
      * - Chỉ tính các dự án đã hoàn thành.
      *
      * @return array
      */
     protected function getData()
     : array{
-        // Lấy doanh thu từng tháng cho 12 tháng gần nhất
-        $monthlyRevenue = \DB::table('projects')
+        // Lấy doanh số từng tháng cho 12 tháng gần nhất
+        $monthlySales = \DB::table('projects')
                              ->join('quotations', 'projects.accepted_quotation_id', '=', 'quotations.id')
                              ->where('projects.status', 'completed')
                              ->selectRaw("DATE_FORMAT(projects.created_at, '%Y-%m') as month, SUM(quotations.final_amount) as revenue")
@@ -64,21 +64,21 @@ class DashboardRevenueChart extends ChartWidget{
                              ->toArray();
 
         // Đảo ngược thứ tự để hiển thị theo thời gian tăng dần
-        $monthlyRevenue = array_reverse($monthlyRevenue, TRUE);
+        $monthlySales = array_reverse($monthlySales, TRUE);
 
-        // Chuyển tất cả giá trị doanh thu sang kiểu số nguyên
-        $monthlyRevenue = array_map('intval', $monthlyRevenue);
+        // Chuyển tất cả giá trị doanh số sang kiểu số nguyên
+        $monthlySales = array_map('intval', $monthlySales);
 
         return [
             'datasets' => [
                 [
                     'label'           => 'Doanh thu',
-                    'data'            => array_values($monthlyRevenue),
+                    'data' => array_values($monthlySales),
                     'borderColor'     => '#4CAF50',
                     'backgroundColor' => 'rgba(76, 175, 80, 0.2)',
                 ],
             ],
-            'labels'   => array_keys($monthlyRevenue),
+            'labels'   => array_keys($monthlySales),
         ];
     }
 

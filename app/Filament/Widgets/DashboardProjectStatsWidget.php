@@ -73,11 +73,7 @@ class DashboardProjectStatsWidget extends BaseWidget{
             $this->totalProjectStat(),
 
             $this->filterProjectStat($startDate, $endDate, $startDateDescription, $endDateDescription),
-
-            $this->completedProjectStat(),
-            $this->pendingProjectStat(),
-            $this->inProgressProjectStat(),
-            $this->cancelledProjectStat(),
+            ...$this->statusProjectStat(),
         ];
     }
 
@@ -189,108 +185,30 @@ class DashboardProjectStatsWidget extends BaseWidget{
                               ->toArray());
     }
 
-    /**
-     * Thống kê tổng số công trình đã hoàn thành.
-     *
-     * @return Stat
-     */
-    private function completedProjectStat()
-    : Stat{
-        return Stat::make('completed-project', Project::where('status', ProjectStatusEnum::COMPLETED)
-                                                      ->count())
-                   ->label('Tổng số công trình đã hoàn thành')
-                   ->description('Tổng số công trình đã hoàn thành trong hệ thống')
-                   ->color('success')
-                   ->icon('heroicon-o-document-check')
-                   ->chart(
-                       Project::query()
-                              ->where('status', ProjectStatusEnum::COMPLETED)
-                              ->selectRaw('DATE(created_at) as date, COUNT(*) as count')
-                              ->groupBy('date')
-                              ->orderBy('date', 'asc')
-                              ->limit(30)
-                              ->get()
-                              ->mapWithKeys(fn($item) => [$item->date => $item->count])
-                              ->toArray()
-                   );
-    }
 
-    /**
-     * Thống kê tổng số công trình đang chờ xử lý.
-     *
-     * @return Stat
-     */
-    private function pendingProjectStat()
-    : Stat{
-        return Stat::make('pending-project', Project::where('status', ProjectStatusEnum::PENDING)
-                                                    ->count())
-                   ->label('Tổng số công trình đang chờ xử lý')
-                   ->description('Tổng số công trình đang chờ xử lý trong hệ thống')
-                   ->color('warning')
-                   ->icon('heroicon-o-fire')
-                   ->chart(
-                       Project::query()
-                              ->where('status', ProjectStatusEnum::PENDING)
-                              ->selectRaw('DATE(created_at) as date, COUNT(*) as count')
-                              ->groupBy('date')
-                              ->orderBy('date', 'asc')
-                              ->limit(30)
-                              ->get()
-                              ->mapWithKeys(fn($item) => [$item->date => $item->count])
-                              ->toArray()
-                   );
-    }
+    private function statusProjectStat()
+    : array{
+        $statusProject     = ProjectStatusEnum::values();
+        $statusProjectStat = [];
+        foreach ($statusProject as $status){
+            $statusProjectStat[] = Stat::make($status, Project::where('status', $status)->count())
+                                       ->label(ProjectStatusEnum::from($status)->getLabel())
+                                       ->description(ProjectStatusEnum::from($status)->getLabel())
+                                       ->color(ProjectStatusEnum::from($status)->getColor())
+                                       ->icon(ProjectStatusEnum::from($status)->getIcon())
+                                       ->chart(
+                                           Project::query()
+                                                  ->where('status', $status)
+                                                  ->selectRaw('DATE(created_at) as date, COUNT(*) as count')
+                                                  ->groupBy('date')
+                                                  ->orderBy('date', 'asc')
+                                                  ->limit(30)
+                                                  ->get()
+                                                  ->mapWithKeys(fn($item) => [$item->date => $item->count])
+                                                  ->toArray()
+                                       );
+        }
 
-    /**
-     * Thống kê tổng số công trình đang thực hiện.
-     *
-     * @return Stat
-     */
-    private function inProgressProjectStat()
-    : Stat{
-        return Stat::make('in-process-project', Project::where('status', ProjectStatusEnum::IN_PROGRESS)
-                                                       ->count())
-                   ->label('Tổng số công trình đang thực hiện')
-                   ->description('Tổng số công trình đang thực hiện trong hệ thống')
-                   ->color('primary')
-                   ->icon('heroicon-o-fire')
-                   ->chart(
-                       Project::query()
-                              ->where('status', ProjectStatusEnum::IN_PROGRESS)
-                              ->selectRaw('DATE(created_at) as date, COUNT(*) as count')
-                              ->groupBy('date')
-                              ->orderBy('date', 'asc')
-                              ->limit(30)
-                              ->get()
-                              ->mapWithKeys(fn($item) => [$item->date => $item->count])
-                              ->toArray()
-                   );
+        return $statusProjectStat;
     }
-
-    /**
-     * Thống kê tổng số công trình đã hủy.
-     *
-     * @return Stat
-     */
-    private function cancelledProjectStat()
-    : Stat{
-        return Stat::make('cancelled-project', Project::where('status', ProjectStatusEnum::CANCELLED)
-                                                      ->count())
-                   ->label('Tổng số công trình đã hủy')
-                   ->description('Tổng số công trình đã hủy trong hệ thống')
-                   ->color('danger')
-                   ->icon('heroicon-o-no-symbol')
-                   ->chart(
-                       Project::query()
-                              ->where('status', ProjectStatusEnum::CANCELLED)
-                              ->selectRaw('DATE(created_at) as date, COUNT(*) as count')
-                              ->groupBy('date')
-                              ->orderBy('date', 'asc')
-                              ->limit(30)
-                              ->get()
-                              ->mapWithKeys(fn($item) => [$item->date => $item->count])
-                              ->toArray()
-                   );
-    }
-
 }

@@ -21,7 +21,7 @@ class DashboardQuotationChart extends ChartWidget{
      *
      * @var string|null
      */
-    protected static ?string $heading = 'Biểu đồ thống kê báo giá từng tháng';
+    protected static ?string $heading = 'Biểu đồ thống kê số lượng báo giá từng tháng';
 
     /**
      * Độ rộng của widget trên dashboard.
@@ -42,7 +42,7 @@ class DashboardQuotationChart extends ChartWidget{
      *
      * @var int|null
      */
-    protected static ?int $sort = 5;
+    protected static ?int $sort = 6;
 
     /**
      * Lấy dữ liệu cho biểu đồ.
@@ -55,7 +55,7 @@ class DashboardQuotationChart extends ChartWidget{
         return [
             'datasets' => [
                 [
-                    'label'           => 'Số lượng báo giá',
+                    'label' => 'Tổng số lượng báo giá',
                     'data'            => $this->getTotalQuotationCounts(),
                     'borderColor'     => '#4CAF50',
                     'backgroundColor' => 'rgba(76, 175, 80, 0.2)',

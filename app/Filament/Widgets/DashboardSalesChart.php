@@ -3,6 +3,9 @@
 namespace App\Filament\Widgets;
 
 use Filament\Widgets\ChartWidget;
+use Illuminate\Support\Str;
+use Modules\WindowProject\App\Enums\ProjectStatusEnum;
+use Modules\WindowProject\App\Models\Project;
 
 /**
  * Widget hiển thị biểu đồ thống kê doanh số từng tháng.
@@ -53,15 +56,40 @@ class DashboardSalesChart extends ChartWidget{
     protected function getData()
     : array{
         // Lấy doanh số từng tháng cho 12 tháng gần nhất
-        $monthlySales = \DB::table('projects')
-                             ->join('quotations', 'projects.accepted_quotation_id', '=', 'quotations.id')
-                             ->where('projects.status', 'completed')
-                             ->selectRaw("DATE_FORMAT(projects.created_at, '%Y-%m') as month, SUM(quotations.final_amount) as revenue")
-                             ->groupBy('month')
-                             ->orderBy('month', 'desc')
-                             ->limit(12)
-                             ->pluck('revenue', 'month')
-                             ->toArray();
+
+        $monthlySales = Project::query()
+            // Lọc những công trình đã chốt báo giá
+                               ->whereNotNull('accepted_quotation_id')
+                               ->join('quotations', 'projects.accepted_quotation_id', '=', 'quotations.id')
+                               ->selectRaw("DATE_FORMAT(quotations.created_at, '%Y-%m') as month, (quotations.final_amount) as sales")
+                               ->orderBy('month', 'desc')
+                               ->get()
+                               ->groupBy('month')
+                               ->map(function ($items, $month){
+                                   $sum = 0;
+
+                                   foreach ($items as $item){
+                                       $sales = $item->sales;
+
+                                       // Nếu là JSON (chứa {), decode rồi cộng từng phần tử
+                                       if (Str::startsWith($sales, '{')){
+                                           $json = json_decode($sales, TRUE);
+                                           $sum  += array_sum($json ?? []);
+                                       }
+                                       else{
+                                           $sum += (float) $sales;
+                                       }
+                                   }
+
+                                   return [
+                                       'month' => $month,
+                                       'sales' => $sum,
+                                   ];
+                               })
+                               ->values()
+                               ->pluck('sales', 'month')
+                               ->take(12)
+                               ->toArray();
 
         // Đảo ngược thứ tự để hiển thị theo thời gian tăng dần
         $monthlySales = array_reverse($monthlySales, TRUE);
@@ -72,8 +100,8 @@ class DashboardSalesChart extends ChartWidget{
         return [
             'datasets' => [
                 [
-                    'label'           => 'Doanh thu',
-                    'data' => array_values($monthlySales),
+                    'label' => 'Doanh số',
+                    'data'  => array_values($monthlySales),
                     'borderColor'     => '#4CAF50',
                     'backgroundColor' => 'rgba(76, 175, 80, 0.2)',
                 ],
